@@ -98,6 +98,7 @@ b{color:var(--acct)}
 .mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:14px;margin-top:20px}
 .card{border:1px solid var(--line);background:var(--bg2);border-radius:14px;padding:18px 20px}
 .plates.slides figure img{aspect-ratio:16/9;object-fit:contain;background:#0c0d10}
+.plates figure.pair .pr{display:grid;grid-template-columns:1fr 1fr;gap:8px}.plates figure.pair figcaption{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .card .cfig{margin:12px 0 0;border-radius:10px;overflow:hidden;border:1px solid var(--line)}.card .cfig img{width:100%;height:auto;display:block}.card .cfig figcaption{font:500 12px/1.4 "IBM Plex Mono",monospace;color:#c9ced6;background:#111318;padding:8px 12px}
 .card h3{font-size:22px;margin-bottom:6px}
 .card .when{font-size:14px;color:var(--soft);margin-bottom:10px}
@@ -251,8 +252,7 @@ footer h2 span{color:var(--acct)}
 <p>Measured mass fell from about 69–70 kg to 60–61 kg (about <b>13%</b>), and energy density rose from about 119 to <b>135 Wh/kg</b>. Design judges, technical inspectors and other teams praised the pack at Formula Bharat 2025.</p>
 </div>
 <div class="plates">
-<figure><img src="img/seg23-render.jpg" width="1200" height="900" loading="lazy" alt="Render of the previous RMSE23 battery segment: cell modules in the FR-ABS holder, with the electronics board on top"><figcaption>Before: RMSE23 segment</figcaption></figure>
-<figure><img src="img/seg-new.jpg" width="1200" height="900" loading="lazy" alt="Redesigned RMSE24 battery segment with FR-PC holder"><figcaption>After: my RMSE24 segment</figcaption></figure>
+<figure class="pair"><div class="pr"><img src="img/seg23-render.jpg" width="1200" height="900" loading="lazy" alt="Render of the previous RMSE23 battery segment: cell modules in the FR-ABS holder, with the electronics board on top"><img src="img/seg24-render.jpg" width="1200" height="900" loading="lazy" alt="Render of my RMSE24 battery segment at the same scale: cell modules in the FR-PC holder, with the BMS board and its cover on top"></div><figcaption><span>Before: RMSE23 segment</span><span>After: my RMSE24 segment</span></figcaption></figure>
 <figure><img src="img/pack-photo.jpg" width="600" height="800" loading="lazy" alt="Assembled RMSE24 accumulator, photo"></figure>
 <figure><img src="img/seg-built.jpg" width="800" height="450" loading="lazy" alt="Manufactured RMSE24 battery segment, photo"></figure>
 </div>
