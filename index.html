@@ -125,7 +125,10 @@ b{color:var(--acct)}
 @media(max-width:700px){.drives{grid-template-columns:minmax(0,1fr)}}
 .um{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:5px;background:#00274c;color:#ffcb05;font:800 14px/1 Archivo,sans-serif;margin-right:8px;vertical-align:-4px}.umrow{display:flex;align-items:center;gap:14px}.umrow .um{flex:0 0 auto;width:56px;height:56px;border-radius:12px;font-size:34px;margin:0}
 .edh{display:flex;align-items:center;gap:14px}.edh .um{flex:0 0 auto;width:48px;height:48px;border-radius:10px;font-size:29px;margin:0}.edh .lg{flex:0 0 auto;width:48px;height:48px;border-radius:10px;background:#fff;padding:4px}.edh .lg img{width:100%;height:100%;object-fit:contain}.edh .lg.nobg{background:none;padding:0}
-.carhero{margin:0 0 clamp(28px,4vw,48px)}.carhero img{aspect-ratio:16/8;object-fit:cover;object-position:50% 58%}.gal .wide{grid-column:1/-1}.gal .wide img{aspect-ratio:16/8;object-position:50% 62%}
+.carhero{margin:0 0 clamp(28px,4vw,48px)}.carhero img{aspect-ratio:16/8;object-fit:cover;object-position:50% 58%}
+.plates.herodeck figure{padding:0;background:#000;border-radius:14px;overflow:hidden}
+.plates.herodeck figure img{aspect-ratio:16/8;object-fit:cover;object-position:50% 58%;border-radius:0;background:#000}
+.plates.herodeck figure.cw img{object-position:50% 50%}.gal .wide{grid-column:1/-1}.gal .wide img{aspect-ratio:16/8;object-position:50% 62%}
 .awards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .awards li{border:1px solid var(--line);background:var(--bg2);border-radius:14px;padding:16px 20px;display:flex;gap:14px;align-items:flex-start}.awards li>div{display:flex;flex-direction:column;gap:4px;min-width:0}
 .ic{flex:0 0 auto;display:grid;place-items:center;width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--acct)}.ic svg{width:21px;height:21px}
@@ -177,7 +180,7 @@ footer h2 span{color:var(--acct)}
 <p class="open"><span class="dot"></span>Open to Winter 2027 co-ops and full-time roles from May 2027</p>
 <div class="btns"><a class="btn solid" href="#fsae">See my work</a><a class="btn" href="#contact">Get in touch</a></div>
 </div>
-<figure class="shot"><img src="img/car-e18-crosswalk.jpg" width="1448" height="815" alt="Black electric race car RMSE24, number E18, parked on a crosswalk, with its front wing and yellow-rim wheels"></figure>
+<figure class="shot"><img src="img/car-e18-hero.jpg" width="1664" height="936" alt="Black electric race car RMSE24, number E18, on a track at sunset, with sponsor wing and yellow-rim wheels"></figure>
 </div>
 <div class="stats">
 <div><strong><img class="si" src="img/logo-tesla-t.png" width="104" height="104" alt="">Tesla</strong><span>CAE intern, Structures and Durability Analysis, summer 2026</span></div>
@@ -257,7 +260,7 @@ footer h2 span{color:var(--acct)}
 
 <section id="fsae" class="band"><div class="wrap">
 <div class="shead"><span class="eyebrow">Formula Student · IIT Roorkee Motorsports</span><h2>Building electric race cars</h2><p>On the team from 2022 to 2025, first as powertrain and braking engineer, then as Mechanical Head of the RMSE24 car. As Mechanical Head, I pushed the team to change more than the battery pack. That year we built our first decoupled front suspension, a diffuser and side skirts. I also pushed for 10-inch wheels instead of 13-inch and for two motors. The budget did not allow them then, but RMSE25 moved to 10-inch wheels, and the dual-motor work is still in progress.</p></div>
-<figure class="shot carhero"><img src="img/car-e18-night-rear.jpg" width="1400" height="1050" loading="lazy" alt="Rear view of the black electric race car RMSE24 at night, tail light on, under street lights and string lights"></figure>
+<div class="carhero"><div class="plates herodeck"><figure><img src="img/car-e18-night-rear.jpg" width="1400" height="1050" loading="lazy" alt="Rear view of the black electric race car RMSE24 at night, tail light on, under street lights and string lights"></figure><figure class="cw"><img src="img/car-e18-crosswalk.jpg" width="1448" height="724" loading="lazy" alt="The black electric race car RMSE24, number E18, parked on a crosswalk, with its front wing and yellow-rim wheels"></figure></div></div>
 
 <article class="proj" id="pack">
 <div class="phead"><span class="tag">Battery systems · Design · FEA</span><h3>529 V accumulator redesign</h3><p>RMSE24 · Formula Bharat 2025</p></div>
