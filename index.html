@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arul Jain Portfolio</title>
+<meta name="description" content="Arul Jain, mechanical engineer: CAE, battery systems and vehicle design. Tesla CAE intern, University of Michigan MSE, IIT Roorkee Formula Student Mechanical Head.">
+<meta property="og:title" content="Arul Jain | Mechanical Engineer">
+<meta property="og:description" content="CAE, battery systems and vehicle design. Projects, race cars and results.">
+<meta property="og:type" content="website">
+<!-- ANALYTICS: paste your GoatCounter script line below this comment (see README.md, step 5). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark light;--bg:light-dark(#f6f6f3,#0c0d10);--bg2:light-dark(#ffffff,#13151a);--ink:light-dark(#14161a,#eceef1);--soft:light-dark(#555b64,#9aa1ab);--line:light-dark(#dcdcd6,#262a31);--acc:#ffcb05;--acct:light-dark(#8a6400,#ffcb05);--chip:light-dark(#fff6cc,#2a2508)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:68px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:var(--acct)}
+h1,h2,h3{font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,52px)}
+h3{font-size:clamp(22px,2.4vw,28px);letter-spacing:-.01em}
+p{margin:0 0 12px;max-width:68ch}
+.wrap{max-width:1200px;margin:0 auto}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.eyebrow{font:500 13px/1.3 "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--acct);margin:0 0 12px;display:block}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;padding:12px max(5vw,16px)}
+nav b{font-weight:800;font-size:19px;margin-right:auto;letter-spacing:-.01em}
+nav b i{font-style:normal;color:var(--acct)}
+nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;padding:6px 0}
+nav a:hover,nav a:focus-visible{color:var(--acct)}
+.hero{padding-top:clamp(36px,6vw,80px)}
+.hgrid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(58px,9vw,112px);letter-spacing:-.04em}
+.hero h1 span{color:var(--acct)}
+.lede{font-size:clamp(18px,2vw,21px);margin:18px 0 8px;color:var(--ink)}
+.meta{color:var(--soft);margin:0 0 24px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;font-weight:700;text-decoration:none;border:1.5px solid var(--line);color:var(--ink);border-radius:999px}
+.btn.solid{background:var(--acc);border-color:var(--acc);color:#14161a}
+.btn:hover{border-color:var(--acct)}
+.btn:focus-visible,nav a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.shot{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000}
+.shot img{width:100%;height:auto}
+.shot figcaption{font:500 12.5px/1.4 "IBM Plex Mono",monospace;color:#c9ced6;background:#111318;padding:10px 14px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:3px solid var(--acc)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(36px,5vw,64px);border:1px solid var(--line);border-radius:14px;background:var(--bg2)}
+.stats div{padding:18px 20px;border-right:1px solid var(--line)}
+.stats div:last-child{border-right:0}
+.stats strong{display:block;font-size:clamp(34px,4vw,46px);font-weight:800;letter-spacing:-.03em;color:var(--acct);line-height:1}
+.stats strong{display:flex;align-items:center;gap:12px}.stats .si{height:.82em;width:auto;flex:0 0 auto}.stats .si.car{height:.78em;max-width:62%}.stats span{font-size:14px;color:var(--soft)}
+.about{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:start}
+.alt{background:var(--bg2);border-block:1px solid var(--line)}
+.shead{margin-bottom:clamp(22px,3vw,36px)}
+.shead p{color:var(--soft);margin-top:10px}
+.proj{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,32px);margin-top:20px}
+.alt .proj{background:var(--bg)}
+.phead{margin-bottom:18px}
+.phead p{margin:6px 0 0;color:var(--soft)}
+.tag{display:inline-block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--acct);background:var(--chip);padding:3px 10px;border-radius:999px;margin-bottom:10px}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,20px);margin-top:14px}.gal .shot img{aspect-ratio:3/2;object-fit:cover}
+.pgrid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(18px,3vw,40px)}
+.txt h4{font:700 13px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin:18px 0 6px}
+.txt h4:first-child{margin-top:0}
+.txt ul{margin:0 0 10px;padding-left:20px}
+.txt li{margin:4px 0}
+.txt li::marker{color:var(--acct)}
+b{color:var(--acct)}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0 0 14px;background:var(--bg2)}
+.kv dt,.kv dd{margin:0;padding:9px 12px;border-bottom:1px solid var(--line)}
+.kv dt{font:500 12.5px "IBM Plex Mono",monospace;color:var(--soft);border-right:1px solid var(--line);text-transform:uppercase;letter-spacing:.04em;display:flex;align-items:center}
+.kv :nth-last-child(-n+2){border-bottom:0}
+.plates.photo figure{background:#0c0d10}.plates.photo figure img{aspect-ratio:3/2;object-fit:cover;background:#000}.plates.photo figure.tall img{object-fit:contain;background:#0c0d10}.plates.photo figcaption{color:#c9ced6;border-top-color:#2a2d33;display:flex;justify-content:space-between;gap:10px}
+.deck{position:relative}.plates{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}.plates::-webkit-scrollbar{display:none}.plates figure{flex:0 0 100%;scroll-snap-align:center;margin:0;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column}.plates figure img{width:100%;aspect-ratio:4/3;height:auto;object-fit:contain;border-radius:6px;background:#1c1e23}.plates figcaption{font:500 13px/1.4 "IBM Plex Mono",monospace;color:#b4bac3;padding-top:8px;margin-top:8px;border-top:1px solid var(--line)}.dbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}.dbar .dots{display:flex;gap:7px;flex-wrap:wrap}.dbar .dots button{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:#c9ccd1;cursor:pointer}.dbar .dots button[aria-current="true"]{background:var(--acc);width:20px;border-radius:4px}.dbar .nav{display:flex;align-items:center;gap:8px;font:500 12px "IBM Plex Mono",monospace;color:#5b626c}.dbar .nav button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;color:#111;font-size:16px;cursor:pointer;line-height:1}.dbar .nav button:disabled{opacity:.35;cursor:default}
+.span2{grid-column:1/-1}
+.carrow{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(18px,3vw,36px);align-items:center;margin-bottom:8px}
+.cfig{margin:14px 0 0}.cfig img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}.cfig figcaption{font-size:13px;color:var(--soft);margin-top:6px}
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:14px;margin-top:20px}
+.card{border:1px solid var(--line);background:var(--bg2);border-radius:14px;padding:18px 20px}
+.plates.slides figure img{aspect-ratio:16/9;object-fit:contain;background:#0c0d10}
+.card .cfig{margin:12px 0 0;border-radius:10px;overflow:hidden;border:1px solid var(--line)}.card .cfig img{width:100%;height:auto;display:block}.card .cfig figcaption{font:500 12px/1.4 "IBM Plex Mono",monospace;color:#c9ced6;background:#111318;padding:8px 12px}
+.card h3{font-size:22px;margin-bottom:6px}
+.card .when{font-size:14px;color:var(--soft);margin-bottom:10px}
+.tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:0 0 26px 24px}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:-7px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px var(--bg)}
+.alt .tl li::before{box-shadow:0 0 0 4px var(--bg2)}
+.tl .when{font:500 13px "IBM Plex Mono",monospace;color:var(--soft);display:block}
+.tl strong{display:block;font-size:19px;margin:2px 0}
+.tl span.where{color:var(--acct);font-weight:600}.tl .org{display:flex;align-items:center;gap:10px;margin-top:4px;line-height:1.4}.tl .lg{flex:0 0 auto;display:grid;place-items:center;width:28px;height:28px;border-radius:6px;background:#2a2d33}.tl .lg img{height:18px;width:auto;display:block}.tl .lg.mcg{background:#fff}.tl .lg.mcg img{height:22px}.tl .lg.um{background:#00274c;color:#ffcb05;font:800 17px/1 Archivo,sans-serif;margin:0;vertical-align:0}.tl .lg.car{width:auto;height:34px;background:none;border-radius:0}.tl .lg.car img{height:34px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16em),1fr));gap:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0;padding:0;list-style:none}
+.chips li{border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-size:14px;background:var(--bg)}
+.edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.open{display:inline-flex;align-items:center;gap:10px;margin:-8px 0 24px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;color:var(--ink,inherit);background:var(--bg2)}
+.open .dot{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 3px rgba(74,222,128,.2)}
+.me{margin:24px 0 0;max-width:300px;border-radius:14px;overflow:hidden;border:1px solid var(--line)}.me img{display:block;width:100%;height:auto}
+.cw{font-size:15px;color:var(--soft);margin-top:8px}.cw b{color:var(--ink)}
+.drives{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}.drives div{border:1px solid var(--line);border-top:3px solid var(--acc);border-radius:12px;padding:14px 16px;background:var(--bg)}.drives b{display:block;font-size:16px;margin-bottom:4px}.drives span{font-size:14.5px;color:var(--soft);line-height:1.45}
+.sel{display:inline-block;font-size:13.5px;font-weight:600;color:var(--acct);margin:0 0 8px}
+@media(max-width:700px){.drives{grid-template-columns:minmax(0,1fr)}}
+.um{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:5px;background:#00274c;color:#ffcb05;font:800 14px/1 Archivo,sans-serif;margin-right:8px;vertical-align:-4px}.umrow{display:flex;align-items:center;gap:14px}.umrow .um{flex:0 0 auto;width:56px;height:56px;border-radius:12px;font-size:34px;margin:0}
+.edh{display:flex;align-items:center;gap:14px}.edh .um{flex:0 0 auto;width:48px;height:48px;border-radius:10px;font-size:29px;margin:0}.edh .lg{flex:0 0 auto;width:48px;height:48px;border-radius:10px;background:#fff;padding:4px}.edh .lg img{width:100%;height:100%;object-fit:contain}.edh .lg.nobg{background:none;padding:0}
+.carhero{margin:0 0 clamp(28px,4vw,48px)}.carhero img{aspect-ratio:16/8;object-fit:cover;object-position:50% 58%}.gal .wide{grid-column:1/-1}.gal .wide img{aspect-ratio:16/8;object-position:50% 62%}
+.awards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.awards li{border:1px solid var(--line);background:var(--bg2);border-radius:14px;padding:16px 20px;display:flex;gap:14px;align-items:flex-start}.awards li>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.ic{flex:0 0 auto;display:grid;place-items:center;width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--acct)}.ic svg{width:21px;height:21px}
+.awards .when{font-size:13px;color:var(--acct);font-weight:700}.awards .where{font-size:14px;color:var(--soft)}
+@media(max-width:900px){.me{max-width:240px}}@media(max-width:600px){.awards{grid-template-columns:minmax(0,1fr)}}
+footer{border-top:1px solid var(--line)}
+footer h2{font-size:clamp(44px,7vw,80px);margin-bottom:14px}
+footer h2 span{color:var(--acct)}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16em),1fr));gap:14px;margin:26px 0}
+.contact div{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--bg2);display:flex;align-items:center;gap:14px}.contact div>span:last-child{min-width:0}
+.contact small{display:block;font:500 12.5px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--soft);margin-bottom:4px}
+.contact strong{font-size:18px;overflow-wrap:anywhere}
+.fine{font-size:14px;color:var(--soft)}
+@media(max-width:900px){.gal,.hgrid,.about,.pgrid,.carrow{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:nth-child(2){border-right:0}.stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+@media(max-width:600px){nav b{width:100%}nav .wrap{gap:2px 16px}.edu{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav aria-label="Sections"><div class="wrap">
+<b>Arul <i>Jain</i></b>
+<a href="#about">About</a><a href="#experience">Experience</a><a href="#fsae">Formula Student</a><a href="#research">Research</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+</div></nav>
+
+<header class="hero band"><div class="wrap">
+<div class="hgrid">
+<div>
+<span class="eyebrow">Mechanical engineer · Former Tesla CAE intern · Ann Arbor, MI</span>
+<h1>Arul <span>Jain</span></h1>
+<p class="lede">I love designing products that solve real problems. I find creative ways through hard constraints and prove the design with CAE and testing, from AI data centre hardware at Tesla to a Formula Student battery pack and a powered prosthetic knee.</p>
+<p class="meta umrow"><span class="um">M</span><span>MSE in Mechanical Engineering, University of Michigan · automotive focus · graduating May 2027</span></p>
+<p class="open"><span class="dot"></span>Open to Winter 2027 co-ops and full-time roles from May 2027</p>
+<div class="btns"><a class="btn solid" href="#fsae">See my work</a><a class="btn" href="#contact">Get in touch</a></div>
+</div>
+<figure class="shot"><img src="img/car-e18-hero.jpg" width="1664" height="936" alt="Black electric race car RMSE24, number E18, on a track at sunset, with sponsor wing and yellow-rim wheels"></figure>
+</div>
+<div class="stats">
+<div><strong><img class="si" src="img/logo-tesla-t.png" width="104" height="104" alt="">Tesla</strong><span>CAE intern, Structures and Durability Analysis, summer 2026</span></div>
+<div><strong><svg class="si" viewBox="0 0 48 38" fill="currentColor" aria-hidden="true"><circle cx="24" cy="9" r="7"/><path d="M11 38c0-8.3 5.8-14 13-14s13 5.7 13 14z"/><circle cx="8.5" cy="14" r="5"/><path d="M0 35c0-6 3.6-10 8.5-10 2 0 3.8.6 5.2 1.8C11 29.6 9.6 33 9.4 35z"/><circle cx="39.5" cy="14" r="5"/><path d="M48 35c0-6-3.6-10-8.5-10-2 0-3.8.6-5.2 1.8 2.7 2.8 4.1 6.2 4.3 8.2z"/></svg>80+</strong><span>members led across mechanical, electrical and operations</span></div>
+<div><strong><img class="si car" src="img/logo-rms-car.png" width="343" height="104" alt="">2</strong><span>electric race cars designed and built</span></div>
+<div><strong><svg class="si" viewBox="0 0 50 30" aria-hidden="true"><rect x="2" y="2" width="40" height="26" rx="5" fill="none" stroke="currentColor" stroke-width="3.5"/><rect x="43.5" y="9.5" width="5.5" height="11" rx="2" fill="currentColor"/><path d="M25 6.5 15.5 17h6.5l-3 7 10-11h-6.5z" fill="currentColor"/></svg>135</strong><span>Wh/kg battery pack I designed, best among cylindrical-cell teams at Formula Bharat 2025</span></div>
+</div>
+</div></header>
+
+<section id="about" class="band alt"><div class="wrap about">
+<div><span class="eyebrow">About</span><h2>Cars first, then everything that makes them work.</h2><figure class="me"><img src="img/arul-headshot.jpg" width="720" height="900" alt="Portrait of Arul Jain"></figure></div>
+<div>
+<p>I have been fascinated by cars since childhood. Growing up with the Transformers movies, I dreamt of building cars that have a mind of their own, and that is what led me to mechanical engineering.</p>
+<p>At IIT Roorkee I was on the Formula Student electric team from 2022 to 2025, first as a powertrain and braking engineer and then as Mechanical Head. I redesigned the car's 529 V battery pack and led more than 80 people across the mechanical, electrical and operations teams, 45 of them in mechanical, through design, fabrication, testing and competition. I also brought in sponsors and handled the team's budget and travel.</p>
+<p>I am now doing my master's at the University of Michigan. In summer 2026 I worked as a CAE intern on Tesla's Structures and Durability Analysis team, and before that I redesigned a powered prosthetic knee in the Precision Systems Design Laboratory.</p>
+<p>Design is the part of engineering I love most. I enjoy taking an open problem, finding a creative way through it, and seeing it become a real product that people use. I like designs that are light, compact, affordable and easy to build. I work in iterations, check every step with CAD and FEA, and compare my results with test data whenever I can.</p>
+<div class="drives">
+<div><b>Design</b><span>From a blank page to a part that can be built: the RMSE24 battery pack, the braking system and pedal box, the drive train, the knee skeleton.</span></div>
+<div><b>Creative problem solving</b><span>Finding the way around a hard limit, like fitting about 100 W of cooling into a jacket a rider can wear, or cutting a knee's structural mass by more than half.</span></div>
+<div><b>Real-world impact</b><span>Products that matter to people: hardware at Tesla, a jacket for riders in the heat, a lighter knee for prosthetic users.</span></div>
+</div>
+</div>
+</div></section>
+
+<section id="experience" class="band"><div class="wrap">
+<div class="shead"><span class="eyebrow">Experience</span><h2>Where I've worked</h2></div>
+<div class="pgrid">
+<ul class="tl">
+<li><span class="when">May–Aug 2026</span><strong>CAE Intern, Structures &amp; Durability Analysis</strong><div class="org"><span class="lg"><img src="img/logo-tesla-t.png" width="104" height="104" alt=""></span><span><span class="where">Tesla</span> · Fremont, CA</span></div></li>
+<li><span class="when">Nov 2025–Apr 2026</span><strong>Research Assistant, powered lower-limb prosthetics</strong><div class="org"><span class="lg um">M</span><span><span class="where">Precision Systems Design Lab, University of Michigan</span></span></div></li>
+<li><span class="when">May–Aug 2024</span><strong>Research Intern, additive manufacturing of batteries</strong><div class="org"><span class="lg mcg"><img src="img/logo-mcgill.png" width="83" height="104" alt=""></span><span><span class="where">McGill University</span> · Montreal</span></div></li>
+<li><span class="when">2022–2025</span><strong>Mechanical Head (2024–25), Powertrain and Braking Engineer</strong><div class="org"><span class="lg car"><img src="img/logo-rms-full.png" width="230" height="128" alt="IIT Roorkee Motorsports logo"></span><span><span class="where">IIT Roorkee Motorsports</span> · Formula Student UK 2023, Formula Bharat 2024 and 2025</span></div></li>
+</ul>
+<article class="card">
+<span class="tag">Industry · CAE</span>
+<h3>Megapod structures and durability, Tesla</h3>
+<p class="sel">Competitive internship on Tesla's Structures and Durability Analysis team</p>
+<p class="when">CAE Intern · Fremont, CA · May to Aug 2026</p><figure class="cfig"><img src="img/megapack-site.jpg" width="1200" height="750" loading="lazy" alt="Rows of white Tesla Megapack enclosures on a site at sunset"><figcaption>Megapack enclosure, the base that Megapod builds on</figcaption></figure>
+<div class="txt"><ul>
+<li>Owned structural CAE for Megapod, Tesla's AI data centre hardware, driving design revisions through to production.</li>
+<li>Ran assembly, transportation, PSD fatigue and seismic analyses in Abaqus, from module level to the full system.</li>
+<li>Derisked the structure before build through gauge, stiffener and joint changes driven by static and fatigue results.</li>
+<li>Limited compute-module deflection under coolant pressure to protect the electronics cooling interface.</li>
+<li>Built a lineside strength test for the Cybercab underbody to flag casting defects, setting baseline pass criteria with LS-DYNA.</li>
+</ul></div>
+<figure class="cfig"><img src="img/cybercab-line.jpg" width="1200" height="750" loading="lazy" alt="A Cybercab body moving through a red gantry on the production line"><figcaption>Cybercab on the production line</figcaption></figure>
+</article>
+</div>
+</div></section>
+
+<section id="fsae" class="band alt"><div class="wrap">
+<div class="shead"><span class="eyebrow">Formula Student · IIT Roorkee Motorsports</span><h2>Building electric race cars</h2><p>On the team from 2022 to 2025, first as powertrain and braking engineer, then as Mechanical Head of the RMSE24 car.</p></div>
+<figure class="shot carhero"><img src="img/car-e18-night-rear.jpg" width="1400" height="1050" loading="lazy" alt="Rear view of the black electric race car RMSE24 at night, tail light on, under street lights and string lights"></figure>
+
+<article class="proj">
+<div class="phead"><span class="tag">Battery systems · Design</span><h3>529 V accumulator redesign</h3><p>RMSE24 · Formula Bharat 2025</p></div>
+<div class="carrow">
+<figure class="shot"><img src="img/pack-render.jpg" width="1280" height="720" loading="lazy" alt="Render of the RMSE24 high-voltage accumulator with nine battery segments, three cooling fans and short HV links"></figure>
+<dl class="kv">
+<dt>Cells</dt><dd>Sony VTC6, 756 cells</dd>
+<dt>Pack energy</dt><dd>About 8.2 kWh</dd>
+<dt>Continuous</dt><dd>180 A</dd>
+<dt>Container</dt><dd>Al 6063, mounts cut from 10 to 6</dd>
+<dt>Mass</dt><dd><b>≈ −9 kg (−13%)</b> measured</dd>
+<dt>Energy density</dt><dd><b>135 Wh/kg</b>, best among teams using cylindrical cells at Formula Bharat 2025</dd>
+</dl>
+</div>
+<div class="pgrid" style="margin-top:18px">
+<div class="txt">
+<h4>Problem</h4>
+<p>The previous pack was heavy, hard to assemble and poorly cooled. Its FR-ABS segment holders broke often, its steel container used ten mounts that did not meet the rules, and it failed several rules at technical inspection.</p>
+<h4>What I did</h4>
+<ul>
+<li>Replaced the steel container with Al 6063 (2.5 mm walls, 4 mm base), lighter and stiffer at once.</li>
+<li>Cut the chassis mounts from 10 to 6, sized to meet the rules.</li>
+<li>Split the pack into 9 segments of 14s6p, each within the 120 V and 6 MJ segment limits.</li>
+<li>Moved to sturdier FR-PC holders with a handle that slots in, so segments come out easily.</li>
+<li>Used 3 fans for 3 segments each, plus short covered HV links and busbars to cut path resistance and simplify assembly.</li>
+</ul>
+<h4>Result</h4>
+<p>Measured mass fell from about 69–70 kg to 60–61 kg (about <b>13%</b>), and energy density rose from about 119 to <b>135 Wh/kg</b>. Design judges, technical inspectors and other teams praised the pack at Formula Bharat 2025.</p>
+</div>
+<div class="plates">
+<figure><img src="img/seg-old.jpg" width="1200" height="900" loading="lazy" alt="Previous RMSE23 battery segment"><figcaption>Before: RMSE23 segment</figcaption></figure>
+<figure><img src="img/seg-new.jpg" width="1200" height="900" loading="lazy" alt="Redesigned RMSE24 battery segment with FR-PC holder"><figcaption>After: my RMSE24 segment</figcaption></figure>
+<figure><img src="img/pack-photo.jpg" width="600" height="800" loading="lazy" alt="Assembled RMSE24 accumulator, photo"></figure>
+<figure><img src="img/seg-built.jpg" width="800" height="450" loading="lazy" alt="Manufactured RMSE24 battery segment, photo"></figure>
+</div>
+</div>
+</article>
+
+<article class="proj">
+<div class="phead"><span class="tag">Vehicle systems · FEA</span><h3>Braking, pedal box and drive train</h3><p>RMSE23 and RMSE24 · powertrain and braking engineer, then Mechanical Head · 2022–25</p></div>
+<div class="pgrid">
+<div class="txt">
+<h4>Braking system and disc</h4>
+<p>I chose the whole braking system for RMSE24. For the brake disc, I compared several AISI 4340 disc designs with different hole patterns and outer profiles using thermo-structural FEA, with convection coefficients taken from CFD. I picked the lightest design that kept temperatures and stresses within limits. I designed a normal disc and a floating disc. The floating disc has a steel outer disc on an aluminium carrier, joined by eight buttons.</p>
+<h4>Pedal box</h4>
+<p>For RMSE23, I designed the pedal box assembly: the brake and accelerator pedals, two master cylinders with their reservoirs, and a base plate with cut-outs to save mass.</p>
+<h4>Drive train</h4>
+<p>As a powertrain and braking engineer, I designed, modelled and built powertrain and braking subassemblies. The drive train has an Emrax 228 motor, a 13-tooth to 58-tooth 428 chain drive, and the differential in eccentric mounts.</p>
+<h4>Electrical packaging</h4>
+<p>With the electrical team, I designed the routing, packaging and enclosures for the car's electrical system: a compact HV components box, a LiFePO4 LV battery that needed no BMS, a carbon fibre master switch board, and a three-piece aluminium and Nomex firewall.</p>
+</div>
+<div>
+<div class="plates">
+<figure><img src="img/brake-disc-render.jpg" width="1600" height="1200" loading="lazy" alt="Render of the floating brake disc: drilled steel outer disc on a matte black aluminium carrier, joined by eight metallic blue buttons"></figure>
+<figure><img src="img/brake-disc-normal.jpg" width="1600" height="1200" loading="lazy" alt="Render of the normal one-piece drilled steel brake disc"></figure>
+<figure><img src="img/drivetrain-render.jpg" width="1600" height="1200" loading="lazy" alt="Drive train with the Emrax 228 motor, the 13-tooth and 58-tooth sprockets joined by a 428 chain, and the differential in its eccentric mounts"></figure>
+<figure><img src="img/pedal-box.jpg" width="1600" height="1200" loading="lazy" alt="Render of the RMSE23 pedal box with brake and accelerator pedals, two master cylinders with reservoirs, and the cut-out base plate"></figure>
+</div>
+<div class="plates" style="margin-top:18px">
+<figure><img src="img/hv-box-render.jpg" width="1520" height="1140" loading="lazy" alt="HV components box with gold discharge resistors, discharge relay, energy meter, current sensor and orange HV cable"></figure>
+<figure><img src="img/switch-board-render.jpg" width="1200" height="900" loading="lazy" alt="Render of the carbon fibre master switch board with orange and red master switches, reset buttons and test points"></figure>
+<figure><img src="img/firewall-render.jpg" width="1600" height="1200" loading="lazy" alt="Render of the three-piece firewall mounted in the steel tube chassis behind the driver"></figure>
+</div>
+</div>
+</div>
+</article>
+
+<div class="phead" style="margin-top:clamp(28px,4vw,48px)"><span class="tag">Beyond engineering</span><h3>Sponsors, budget and logistics</h3><p>Keeping a student race team funded, supplied and on the road.</p></div>
+<div class="mini">
+<div class="card"><span class="tag">Sponsorship</span><h3>Bringing in sponsors</h3><p>I worked on getting sponsors for the team, including our title sponsor, monetary support from Log9, BMS chips from Tesla, Ansys and SolidWorks licences, tools, and brake fluid and grease.</p></div>
+<div class="card"><span class="tag">Operations</span><h3>Procurement, money and travel</h3><p>I made sure parts were bought and arrived on time, managed the team's money and made budget decisions, and planned travel to competitions. I negotiated stays with hotels and buses with travel companies, and the team counted on me as its lead negotiator.</p></div>
+</div>
+
+<div class="phead" style="margin-top:clamp(28px,4vw,48px)"><span class="tag">At competition</span><h3>Race weekends</h3><p>Three competitions with the team in the UK and India, and the 2025 campus road show.</p></div>
+<div class="plates photo">
+<figure><img src="img/team-e18-fb25.jpg" width="1600" height="1200" loading="lazy" alt="IIT Roorkee Motorsports team around E18 behind the Formula Bharat 2025 team banner"><figcaption><span>Formula Bharat 2025</span><span>E18</span></figcaption></figure>
+<figure><img src="img/arul-cockpit-fb25-wide.jpg" width="1383" height="922" loading="lazy" alt="Arul in a black racing suit sitting in the cockpit of RMSE24, number E18, at Formula Bharat 2025"><figcaption><span>Formula Bharat 2025</span><span>E18</span></figcaption></figure>
+<figure><img src="img/car-e18-pan.jpg" width="1600" height="900" loading="lazy" alt="Black electric race car RMSE24 driving past trees, panning shot with motion blur"><figcaption><span>IIT Roorkee road show 2025</span><span>E18</span></figcaption></figure>
+<figure><img src="img/team-e14-fb24.jpg" width="1600" height="842" loading="lazy" alt="IIT Roorkee Motorsports team around E14 behind the Formula Bharat 2024 team banner"><figcaption><span>Formula Bharat 2024</span><span>E14</span></figcaption></figure>
+<figure><img src="img/car-e14-grid.jpg" width="1137" height="758" loading="lazy" alt="White and red race car number E14 pushed to the grid with the driver in a green helmet"><figcaption><span>Formula Bharat 2024</span><span>E14</span></figcaption></figure>
+<figure><img src="img/design-judging-fb24.jpg" width="1500" height="1000" loading="lazy" alt="Team members in white shirts talk with a judge during the design event at Formula Bharat 2024"><figcaption><span>Formula Bharat 2024</span><span>E14</span></figcaption></figure>
+<figure><img src="img/arul-fsuk23-board-wide.jpg" width="1536" height="1024" loading="lazy" alt="Arul holding the signed IIT Roorkee Motorsports car 34 team board at Silverstone"><figcaption><span>Formula Student UK 2023</span><span>No. 34</span></figcaption></figure>
+</div>
+<p class="note" style="font:500 12px/1.4 'IBM Plex Mono',monospace;color:#6b727c;margin-top:10px">Some photos are retouched to remove bystanders and clutter.</p>
+</div></section>
+
+<section id="research" class="band"><div class="wrap">
+<div class="shead"><span class="eyebrow">Research &amp; projects</span><h2>Beyond the race car</h2></div>
+
+<article class="proj">
+<div class="phead"><span class="tag">Product design · FEA</span><h3>Lightweight powered prosthetic knee</h3><p>Precision Systems Design Laboratory, University of Michigan · Prof. Shorya Awtar · Nov 2025 to Apr 2026</p></div>
+<div class="pgrid">
+<div class="txt">
+<h4>Problem</h4>
+<p>In the lab's first prototype, a machined Al 6061 outer casing carried all user loads, so the knee was heavy (1377 g structure) and large. The goal was a lighter, smaller knee that keeps the existing mechanism, load paths, manufacturability and cost in mind.</p>
+<h4>What I did</h4>
+<ul>
+<li>Tried titanium 3D printed internal parts first: those parts fell 70%, but the whole structure only 9.9%. The architecture had to change.</li>
+<li>Proposed a skeleton-based design: an Al 7075 internal skeleton carries the loads and a light casing only protects and seals.</li>
+<li>Rearranged every component around the screw and motor, shortened the screw and merged two seals into one.</li>
+<li>Ran ANSYS static iterations, removing material from low-stress regions (safety factor about 1.67, and about 2 for the test prototype).</li>
+<li>Designed a test prototype that reuses the existing hardware, so only the new skeleton needs machining. Also built PLA test fixtures and assembled the first prototype.</li>
+</ul>
+<h4>Result</h4>
+<p>Structural mass fell from 1377 g to 400–500 g with an estimated casing (<b>64–71%</b> less). Length fell from 395 mm to 296 mm and volume by <b>57%</b>.</p>
+</div>
+<div class="plates">
+<figure><img src="img/knee-render-pair.jpg" width="1448" height="1086" loading="lazy" alt="Render of the final skeleton knee with its casing on, and with the casing off showing the skeleton, battery cells and electronics"></figure>
+<figure><img src="img/knee-render-compare.jpg" width="1600" height="1200" loading="lazy" alt="Render of the original machined aluminium knee beside the final skeleton knee at the same scale"><figcaption>Original prototype and final knee at the same scale</figcaption></figure>
+<figure><img src="img/knee-render-original.jpg" width="1448" height="1086" loading="lazy" alt="Render of the original knee prototype with its aluminium case on, and with one case half removed"></figure>
+<figure><img src="img/knee-skeleton-render.jpg" width="1600" height="1200" loading="lazy" alt="Al 7075 internal skeleton of the knee with the roller screw, output link and pyramid adapters, casing removed, front and back views"></figure>
+<figure><img src="img/knee-bench.jpg" width="604" height="479" loading="lazy" alt="First prototype on the optical table with PLA fixtures, photo"></figure>
+</div>
+</div>
+</article>
+
+<article class="proj" style="margin-top:clamp(28px,4vw,48px)">
+<div class="phead"><span class="tag">Crash safety · LS-DYNA</span><h3>Driver restraint optimization in a frontal crash</h3><p>AUTO 514 Vehicle Crashworthiness, University of Michigan · Fall 2026 · team of two</p></div>
+<div class="carrow">
+<figure class="shot"><img src="img/crash-frames.jpg" width="1600" height="859" loading="lazy" alt="Side views of the human body model in the driver seat at 50, 72.5 and 92.5 ms, baseline restraints above and final design below"></figure>
+<dl class="kv">
+<dt>Occupant</dt><dd>GHBMC model morphed to a 26-year-old male, 169 cm, BMI 31.6</dd>
+<dt>Crash</dt><dd>Full frontal, crossover SUV</dd>
+<dt>Runs</dt><dd>Baseline and 31 design cases, 4–6 h each on Great Lakes</dd>
+<dt>Joint risk</dt><dd><b>16.2% → 11.8% (−27%)</b></dd>
+<dt>HIC15</dt><dd><b>304 → 238</b></dd>
+<dt>Chest deflection</dt><dd><b>48.9 → 44.7 mm</b></dd>
+</dl>
+</div>
+<div class="pgrid" style="margin-top:18px">
+<div class="txt">
+<h4>Problem</h4>
+<p>Find the driver restraint settings that give the lowest joint injury risk for one occupant in a full frontal crash, without the head going through the airbag.</p>
+<h4>What we did</h4>
+<ul>
+<li>Started with a sensitivity study for each restraint parameter, then tuned the design with targeted runs in LS-DYNA MPP on Michigan's Great Lakes cluster.</li>
+<li>Wrote a Python script to read the binout output and checked it against LS-PrePost (HIC15 of 304 in both).</li>
+<li>Found that early runs used the wrong occupant model by comparing node coordinates, then ran all cases again.</li>
+<li>Found a head travel limit near 567 mm: above it the head goes through the airbag and HIC15 rises fast.</li>
+<li>Used a response surface check to confirm the final design.</li>
+</ul>
+<h4>Result</h4>
+<p>The final design (case 27) uses a 4.5 kN retractor pretensioner and a load limiter that steps from 3.5 to 0.9 kN with belt payout. Joint risk fell <b>27%</b>, and head, chest, neck and knee-thigh-hip risks all fell. Head travel stayed at 564 mm, below the limit.</p>
+</div>
+<div class="plates">
+<figure><img src="img/crash-pjoint.jpg" width="1600" height="1200" loading="lazy" alt="Bar chart of joint injury risk for the baseline and all 31 design cases, with the final case 27 lowest"></figure>
+<figure><img src="img/crash-regional.jpg" width="1600" height="1200" loading="lazy" alt="Bar chart of head, neck, chest and knee-thigh-hip injury risk for the baseline and the final design"></figure>
+<figure><img src="img/crash-measures.jpg" width="1600" height="1200" loading="lazy" alt="Chart of percent change in injury measures from the baseline to the final design"></figure>
+</div>
+</div>
+</article>
+
+<div class="phead" style="margin-top:clamp(28px,4vw,48px)"><span class="tag">University of Michigan</span><h3>At Michigan</h3><p>Michigan's automotive, crash and battery courses let me go deeper into the vehicle work I started on the race car.</p></div>
+<div class="mini">
+<div class="card"><span class="tag">Thermal</span><h3>Chip cooling cold plate</h3><p class="when">ME 530 Heat Transfer, Cooling Challenge · Fall 2026 · team project</p><p>Designed a cold plate for chip cooling and validated our thermal model.</p></div>
+<div class="card"><span class="tag">Battery modelling</span><h3>NMC battery SOC estimation</h3><p class="when">ME 565, University of Michigan</p><p>Compared five OCV models on CALCE NMC cell data at 0, 25 and 45 °C and built an EKF for state of charge: about <b>0.05%</b> error under constant load and <b>2.98%</b> under pulse load at 25 °C.</p></div>
+</div>
+<div class="phead" style="margin-top:clamp(28px,4vw,48px)"><span class="tag">Earlier</span><h3>Before Michigan</h3></div>
+<article class="proj">
+<div class="phead"><span class="tag">Thermal · Product design · Patent</span><h3>Wearable cooling jacket for riders</h3><p>Final year project, IIT Roorkee · Prof. Ankit Bansal · 2024–25 · team of four</p></div>
+<div class="txt">
+<h4>Problem</h4>
+<p>Two-wheeler and delivery riders in India ride through 45–50 °C summers. The goal was about 100 W of local cooling in a unit a rider can wear.</p>
+<h4>What I did</h4>
+<ul>
+<li>With the team, set a 100 W cooling target on the upper back from a rider heat-load estimate.</li>
+<li>Built a closed liquid loop: four TEC1-12706 Peltier modules with water blocks on a back-support vest, a 1 LPM pump and a radiator.</li>
+<li>Did the heat sink CFD, designed the custom 5-pass copper-tube radiator with 46 aluminium fins, and selected the 110 CFM fan.</li>
+<li>Added ESP32 Bluetooth PWM control of the modules from a phone app.</li>
+</ul>
+<h4>Result</h4>
+<p>About <b>100 W</b> of cooling in a 45 °C climate chamber test, with the cold face near 12 °C. Design patent filed in India; Best Innovation award with a ₹50,000 grant; GYTI 2024 appreciation list.</p>
+</div>
+<div class="plates slides" style="margin-top:18px">
+<figure><img src="img/jacket-2.jpg" width="1920" height="1080" loading="lazy" alt="Line drawings of the rider, the vest, the radiator and the control circuit"><figcaption>Concept sketches of the vest, radiator and loop</figcaption></figure>
+</div>
+</article>
+<article class="proj">
+<div class="phead"><span class="tag">CFD · Thermal</span><h3>Helicopter starter-generator cooling</h3><p>IIT Roorkee with Hindustan Aeronautics Limited (HAL) · Prof. Andallib Tariq · 2024 · team of five</p></div>
+<div class="txt">
+<h4>Problem</h4>
+<p>A HAL combat helicopter's 7.5 kW, 11,700 rpm starter-generator is cooled by its own centrifugal fan. In continuous running, the brushes and commutator overheated.</p>
+<h4>What I did</h4>
+<ul>
+<li>Simplified the CAD to a quarter model and built the air domain with a long pressure outlet.</li>
+<li>Meshed about 3.9 million poly-hexcore cells and solved in Ansys Fluent with the realizable k-ε turbulence model, HAL heat-flux data and air at 3,000 m altitude.</li>
+<li>Found a low-velocity zone and recirculation over the brushes with the original fan.</li>
+<li>Replaced it with an axial fan (hub-to-tip ratio 0.3, 40.8 mm hub) and ran a parametric study of inlet velocity.</li>
+</ul>
+<h4>Result</h4>
+<p>Peak temperature at the brushes fell from 875 K to 480 K, by <b>45%</b>, inside the existing envelope.</p>
+</div>
+<div class="plates slides" style="margin-top:18px">
+<figure><img src="img/hsg-7.jpg" width="1920" height="1080" loading="lazy" alt="Line drawings of the starter-generator, both fans and the airflow"><figcaption>Concept sketches of the airflow and the fans</figcaption></figure>
+</div>
+</article>
+<div class="mini">
+<div class="card"><span class="tag">Batteries · Automation</span><h3>DIW battery electrode printing</h3><p class="when">Mitacs Globalink, McGill University · Prof. Changhong Cao · May to Aug 2024</p><p>Automated direct-ink-writing of battery electrodes with a <b>20°</b> adjustable atomizer for consistent, clog-free deposition, and evaluated carbon-fibre-reinforced inks.</p></div>
+<div class="card"><span class="tag">Pressure vessel · Thermal</span><h3>Hydrogen fuel tank for an IC engine car</h3><p class="when">IIT Roorkee · Prof. Akshay Dvivedi · Aug to Nov 2023</p><p>Modelled the powertrain of a hydrogen IC engine vehicle in Simulink to size the tank for a <b>400 km</b> range. Designed a cylindrical pressure vessel in SS 316L and SS 304, checked it with structural stress analysis, and insulated it with MLI and G-10 CR, which cut heat transfer by <b>20%</b> in Ansys.</p><figure class="cfig"><img src="img/h2-tank.jpg" width="1600" height="900" loading="lazy" alt="Concept illustration: a car with the tank and fuel line, a cutaway tank with insulation layers, a powertrain block diagram and fuel line and insulation schematics"><figcaption>Concept illustration of the tank, fuel line and powertrain model</figcaption></figure></div>
+</div>
+</div></section>
+
+<section id="skills" class="band alt"><div class="wrap">
+<div class="shead"><span class="eyebrow">Toolkit</span><h2>Skills</h2></div>
+<div class="skills">
+<div class="card"><h3>CAE</h3><ul class="chips"><li>Abaqus</li><li>LS-DYNA</li><li>nCode</li><li>ANSYS Structural</li><li>ANSYS Fluent</li><li>ANSYS ACP</li><li>ANSA</li><li>META</li><li>GAS 2.0</li></ul></div>
+<div class="card"><h3>CAD and design</h3><ul class="chips"><li>SolidWorks</li><li>AutoCAD</li><li>Fusion 360</li><li>3DX</li><li>GD&amp;T</li><li>DFM/DFA</li><li>Electro-mechanical integration</li></ul></div>
+<div class="card"><h3>Programming</h3><ul class="chips"><li>MATLAB</li><li>Simulink</li><li>C++</li><li>IPG CarMaker</li><li>OptimumLap</li></ul></div>
+<div class="card"><h3>Manufacturing</h3><ul class="chips"><li>3D printing (FDM, DIW, SLA)</li><li>Resin infusion</li><li>Vacuum bag moulding</li><li>CNC milling</li><li>Laser cutting</li><li>Soldering</li><li>Spot welding</li><li>3D scanning</li></ul></div>
+</div>
+<div class="shead" style="margin-top:clamp(40px,5vw,64px)"><span class="eyebrow">Education</span><h2>Education</h2></div>
+<div class="edu">
+<div class="card"><h3 class="edh"><span class="um">M</span>University of Michigan</h3><p class="when">MSE in Mechanical Engineering, automotive focus · Ann Arbor, MI · Aug 2025 to May 2027</p><p>GPA <b>3.98/4.0</b></p><p class="cw"><b>Coursework:</b> Automotive Body Structures (ME 513), Vehicle Crashworthiness and Occupant Safety (AUTO 514), Finite Element Methods (AE 510), Vehicle Dynamics and Automation (ME 542), Heat Transfer (ME 530), Battery Systems and Control (ME 565), Lithium Battery Life Management (ME 599), Data Science for Manufacturing and Quality Control (ME 599), Design for Six Sigma (ISD 527), Independent Research (ME 590)</p></div>
+<div class="card"><h3 class="edh"><span class="lg nobg"><img src="img/logo-iitr.png" alt="IIT Roorkee logo" width="96" height="96"></span>Indian Institute of Technology Roorkee</h3><p class="when">B.Tech Mechanical Engineering · Roorkee, India · Nov 2021 to May 2025</p><p>Entered through JEE Advanced 2021 with an <b>All India Rank of 3,596</b>, after an <b>All India Rank of 3,150</b> in JEE Main 2021, about the top 0.3% of 939,000 candidates</p><p>GPA <b>8.96/10</b> (3.79/4.0)</p><p class="cw"><b>Coursework:</b> Machine Design, Engineering Design and Analysis, Machine Drawing, Kinematics and Dynamics of Machines, Fluid Mechanics, Fluid Machinery, Heat and Mass Transfer, CFD and Heat Transfer, I.C. Engines, Energy Conversion, Automatic Control, Artificial Intelligence</p><p class="cw"><b>Final year project:</b> wearable cooling jacket for two-wheeler riders (Best Innovation, Professional Development and Innovation Award)</p></div>
+</div>
+<div class="shead" style="margin-top:clamp(40px,5vw,64px)"><span class="eyebrow">Recognition</span><h2>Awards</h2></div>
+<ul class="awards">
+<li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M9.5 3h5v2.5h-5z"/><path d="m9 13 2 2 4-4.5"/></svg></span><div><span class="when">2021</span><strong>JEE Main and JEE Advanced: All India Ranks 3,150 and 3,596</strong><span class="where">India's national engineering entrance exams · about 939,000 sat JEE Main; about 141,700 sat JEE Advanced, the entrance exam for the IITs</span></div></li>
+<li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4M8.5 20h7M9.5 17h5v3h-5z"/></svg></span><div><span class="when">2025</span><strong>Best Innovation, Professional Development and Innovation Award</strong><span class="where">IIT Roorkee · with a ₹50,000 grant, for the wearable cooling jacket</span></div></li>
+<li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="15" r="5"/><path d="m9 10.6-3-7.1h4l2 4.5 2-4.5h4l-3 7.1"/><path d="m12 12.6.8 1.6 1.7.2-1.25 1.2.3 1.7-1.55-.8-1.55.8.3-1.7-1.25-1.2 1.7-.2z"/></svg></span><div><span class="when">2024</span><strong>GYTI Awards appreciation list</strong><span class="where">SRISTI · wearable cooling jacket</span></div></li>
+<li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><div><span class="when">2024</span><strong>Mitacs Globalink Research Internship award</strong><span class="where">Mitacs · CAD 9,000, for research at McGill University</span></div></li>
+<li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 15.5 8.5M14 5l5 5M13 6.5l4.5 4.5"/><path d="M4 20l1-4 3 3z"/><path d="M3 9.5 9.5 3 12 5.5 5.5 12z"/><path d="m5.8 6.7 1.4 1.4M7.6 4.9l1.4 1.4"/></svg></span><div><span class="when">2023</span><strong>Design event results with IIT Roorkee Motorsports</strong><span class="where">1st in Engineering Design among Asian teams at Formula Student UK, Silverstone · 3rd in the Concept-Goals-Management Report (CGMR) at Formula Bharat</span></div></li>
+<li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h14v10H5"/><path d="M9.7 4v10M14.3 4v10M5 9h14"/><path d="M5 4h4.7v5H5zM14.3 4H19v5h-4.7zM9.7 9h4.6v5H9.7z" fill="currentColor" stroke="none"/></svg></span><div><span class="when">2023 to 2025</span><strong>Three MathWorks awards with IIT Roorkee Motorsports</strong><span class="where">Formula Bharat · Modelling Award winner 2023, 3rd place Modelling Award 2024, 1st place Skidpad Simulation Challenge 2025</span></div></li>
+</ul>
+</div></section>
+
+<footer id="contact" class="band"><div class="wrap">
+<span class="eyebrow">Contact</span>
+<h2>Let's <span>talk.</span></h2>
+<p>I'm open to Winter 2027 co-ops and full-time roles from May 2027 in mechanical design, battery systems and CAE.</p>
+<div class="contact">
+<div><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></span><span><small>Email</small><strong><a href="mailto:aruljain@umich.edu">aruljain@umich.edu</a></strong></span></div>
+<div><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5.2 8.6h3.1V19H5.2zM6.75 4a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6zM10.3 8.6h3v1.45c.42-.8 1.45-1.65 3-1.65 3.2 0 3.8 2.1 3.8 4.85V19h-3.1v-5.1c0-1.2 0-2.8-1.7-2.8s-1.95 1.33-1.95 2.7V19h-3.05z"/></svg></span><span><small>LinkedIn</small><strong><a href="https://www.linkedin.com/in/arul-amit-jain/">linkedin.com/in/arul-amit-jain</a></strong></span></div>
+<div><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></span><span><small>Based in</small><strong>Ann Arbor, Michigan</strong></span></div>
+</div>
+<p class="fine">© 2026 Arul Jain</p>
+</div></footer>
+<script>
+document.querySelectorAll('.plates').forEach(function(t){
+ var f=[].slice.call(t.children); if(f.length<2) return;
+ var w=document.createElement('div'); w.className='deck'; t.parentNode.insertBefore(w,t); w.appendChild(t);
+ var b=document.createElement('div'); b.className='dbar';
+ b.innerHTML='<div class="dots"></div><div class="nav"><span class="ct"></span><button type="button" aria-label="Previous image">&#8592;</button><button type="button" aria-label="Next image">&#8594;</button></div>';
+ w.appendChild(b);
+ var dots=b.querySelector('.dots'), ct=b.querySelector('.ct'), pv=b.querySelectorAll('.nav button')[0], nx=b.querySelectorAll('.nav button')[1];
+ f.forEach(function(x,i){var d=document.createElement('button');d.type='button';d.setAttribute('aria-label','Image '+(i+1));d.onclick=function(){go(i)};dots.appendChild(d)});
+ function cur(){return Math.round(t.scrollLeft/(f[0].offsetWidth+12))}
+ function go(i){i=Math.max(0,Math.min(f.length-1,i));t.scrollTo({left:i*(f[0].offsetWidth+12),behavior:'smooth'})}
+ function upd(){var i=cur();ct.textContent=(i+1)+' / '+f.length;[].forEach.call(dots.children,function(d,j){d.setAttribute('aria-current',j==i)});pv.disabled=i==0;nx.disabled=i==f.length-1}
+ pv.onclick=function(){go(cur()-1)}; nx.onclick=function(){go(cur()+1)};
+ t.addEventListener('scroll',function(){requestAnimationFrame(upd)},{passive:true}); window.addEventListener('resize',upd); upd();
+});
+</script>
+</body>
+</html>
