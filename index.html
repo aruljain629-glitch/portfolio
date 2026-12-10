@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Arul Jain Portfolio</title>
-<meta name="description" content="Arul Jain, mechanical engineer: CAE, battery systems and vehicle design. Tesla CAE intern, University of Michigan MSE, IIT Roorkee Formula Student Mechanical Head.">
-<meta property="og:title" content="Arul Jain | Mechanical Engineer">
-<meta property="og:description" content="CAE, battery systems and vehicle design. Projects, race cars and results.">
-<meta property="og:type" content="website">
-<!-- ANALYTICS: paste your GoatCounter script line below this comment (see README.md, step 5). -->
+<meta name="claude:search" content="A one-page engineering portfolio website for a mechanical engineer, with an about section, a Formula Student race car section, project write-ups with results and images, experience, skills, education and contact. Dark theme with a maize yellow accent and a light theme. Also called a personal website, CV site or project showcase.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
+/* VOICE confident, exact, for engineers and recruiters
+   IDEA a race team garage at night: dark, one maize accent, the car and the hardware up front
+   COLOUR near-black ground, maize #ffcb05 accent (fills), amber for text on light
+   TYPE Archivo 800 headings + Archivo body, IBM Plex Mono small labels */
 :root{color-scheme:dark light;--bg:light-dark(#f6f6f3,#0c0d10);--bg2:light-dark(#ffffff,#13151a);--ink:light-dark(#14161a,#eceef1);--soft:light-dark(#555b64,#9aa1ab);--line:light-dark(#dcdcd6,#262a31);--acc:#ffcb05;--acct:light-dark(#8a6400,#ffcb05);--chip:light-dark(#fff6cc,#2a2508)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
@@ -234,13 +234,15 @@ footer h2 span{color:var(--acct)}
 </article>
 
 <article class="proj">
-<div class="phead"><span class="tag">Vehicle systems · FEA</span><h3>Braking, pedal box and drive train</h3><p>RMSE23 and RMSE24 · powertrain and braking engineer, then Mechanical Head · 2022–25</p></div>
+<div class="phead"><span class="tag">Vehicle systems · FEA</span><h3>Braking, pedal box, headrest and drive train</h3><p>RMSE23 and RMSE24 · powertrain and braking engineer, then Mechanical Head · 2022–25</p></div>
 <div class="pgrid">
 <div class="txt">
 <h4>Braking system and disc</h4>
 <p>I chose the whole braking system for RMSE24. For the brake disc, I compared several AISI 4340 disc designs with different hole patterns and outer profiles using thermo-structural FEA, with convection coefficients taken from CFD. I picked the lightest design that kept temperatures and stresses within limits. I designed a normal disc and a floating disc. The floating disc has a steel outer disc on an aluminium carrier, joined by eight buttons.</p>
 <h4>Pedal box</h4>
 <p>For RMSE23, I designed the pedal box assembly: the brake and accelerator pedals, two master cylinders with their reservoirs, and a base plate with cut-outs to save mass.</p>
+<h4>Headrest</h4>
+<p>For RMSE23, I designed the headrest: a carbon fibre sandwich panel with a 3D-printed PLA core.</p>
 <h4>Drive train</h4>
 <p>As a powertrain and braking engineer, I designed, modelled and built powertrain and braking subassemblies. The drive train has an Emrax 228 motor, a 13-tooth to 58-tooth 428 chain drive, and the differential in eccentric mounts.</p>
 <h4>Electrical packaging</h4>
@@ -252,6 +254,7 @@ footer h2 span{color:var(--acct)}
 <figure><img src="img/brake-disc-normal.jpg" width="1600" height="1200" loading="lazy" alt="Render of the normal one-piece drilled steel brake disc"></figure>
 <figure><img src="img/drivetrain-render.jpg" width="1600" height="1200" loading="lazy" alt="Drive train with the Emrax 228 motor, the 13-tooth and 58-tooth sprockets joined by a 428 chain, and the differential in its eccentric mounts"></figure>
 <figure><img src="img/pedal-box.jpg" width="1600" height="1200" loading="lazy" alt="Render of the RMSE23 pedal box with brake and accelerator pedals, two master cylinders with reservoirs, and the cut-out base plate"></figure>
+<figure><img src="img/headrest-render.jpg" width="1600" height="1200" loading="lazy" alt="Render of the RMSE23 headrest: carbon fibre sandwich panel support with the head pad on top"></figure>
 </div>
 <div class="plates" style="margin-top:18px">
 <figure><img src="img/hv-box-render.jpg" width="1520" height="1140" loading="lazy" alt="HV components box with gold discharge resistors, discharge relay, energy meter, current sensor and orange HV cable"></figure>
