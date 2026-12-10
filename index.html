@@ -90,6 +90,8 @@ b{color:var(--acct)}
 .kv dt,.kv dd{margin:0;padding:9px 12px;border-bottom:1px solid var(--line)}
 .kv dt{font:500 12.5px "IBM Plex Mono",monospace;color:var(--soft);border-right:1px solid var(--line);text-transform:uppercase;letter-spacing:.04em;display:flex;align-items:center}
 .kv :nth-last-child(-n+2){border-bottom:0}
+.chain{margin:18px 0 0;border:1px solid var(--line);border-radius:12px;background:var(--bg2);padding:14px}.chain h4{margin:0 0 4px}.chain>p{margin:0 0 12px;color:var(--soft);font-size:14.5px}.chain ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}.chain li{position:relative;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.45}.chain li b{display:block;font:600 12.5px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.05em;color:var(--acct);margin-bottom:3px}.chain li+li::before{content:"\2192";position:absolute;left:-18px;top:50%;transform:translateY(-50%);color:var(--soft)}
+@media(max-width:800px){.chain ol{grid-template-columns:minmax(0,1fr);gap:20px}.chain li+li::before{content:"\2193";left:50%;top:-19px;transform:translateX(-50%)}}
 .plates.photo figure{background:#0c0d10}.plates.photo figure img{aspect-ratio:3/2;object-fit:cover;background:#000}.plates.photo figure.tall img{object-fit:contain;background:#0c0d10}.plates.photo figcaption{color:#c9ced6;border-top-color:#2a2d33;display:flex;justify-content:space-between;gap:10px}
 .deck{position:relative}.plates{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}.plates::-webkit-scrollbar{display:none}.plates figure{flex:0 0 100%;scroll-snap-align:center;margin:0;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column}.plates figure img{width:100%;aspect-ratio:4/3;height:auto;object-fit:contain;border-radius:6px;background:#1c1e23}.plates figcaption{font:500 13px/1.4 "IBM Plex Mono",monospace;color:#b4bac3;padding-top:8px;margin-top:8px;border-top:1px solid var(--line)}.dbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}.dbar .dots{display:flex;gap:7px;flex-wrap:wrap}.dbar .dots button{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:#c9ccd1;cursor:pointer}.dbar .dots button[aria-current="true"]{background:var(--acc);width:20px;border-radius:4px}.dbar .nav{display:flex;align-items:center;gap:8px;font:500 12px "IBM Plex Mono",monospace;color:#5b626c}.dbar .nav button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;color:#111;font-size:16px;cursor:pointer;line-height:1}.dbar .nav button:disabled{opacity:.35;cursor:default}
 .span2{grid-column:1/-1}
@@ -236,25 +238,36 @@ footer h2 span{color:var(--acct)}
 <dt>Energy density</dt><dd><b>135 Wh/kg</b>, best among teams using cylindrical cells at Formula Bharat 2025</dd>
 </dl>
 </div>
+<div class="chain">
+<h4>How the pack is built</h4>
+<p>"s" counts cells in series, which add voltage. "p" counts cells in parallel, which add capacity. Voltages are at the full charge of 4.2 V per cell.</p>
+<ol>
+<li><b>Cell</b>One Sony VTC6 18650 cell, 4.2 V at full charge.</li>
+<li><b>Module</b>One Enepaq 1s6p block: 6 cells in parallel, so still 4.2 V.</li>
+<li><b>Segment</b>14 modules in series (14s6p), 58.8 V at full charge.</li>
+<li><b>Pack</b>9 segments in series (126s6p, 756 cells), 529 V at full charge.</li>
+</ol>
+</div>
 <div class="pgrid" style="margin-top:18px">
 <div class="txt">
 <h4>Problem</h4>
-<p>The previous pack was heavy, hard to assemble and poorly cooled. Its FR-ABS segment holders broke often, its steel container used ten mounts that did not meet the rules, and it failed several rules at technical inspection.</p>
+<p>The previous pack was heavy, hard to assemble and poorly cooled. Its FR-ABS segment holders broke often, its steel container used ten mounts that did not meet the rules, and it failed several rules at technical inspection. Each 16s6p segment reached 67.2 V at full charge. Above 60 V the rules count a segment as high voltage, so we had to wear HV gloves to work on it, and small connectors, washers and busbars were very hard to handle.</p>
 <h4>What I did</h4>
 <ul>
 <li>Replaced the steel container with Al 6063 (2.5 mm walls, 4 mm base), lighter and stiffer at once.</li>
 <li>Cut the chassis mounts from 10 to 6, sized to meet the rules.</li>
-<li>Split the pack into 9 segments of 14s6p, each within the 120 V and 6 MJ segment limits.</li>
+<li>Changed each segment from 16s6p to 14s6p, so it stays below 60 V (58.8 V at full charge). We could then work on segments without HV gloves. The pack became 9 segments, each within the 6 MJ segment energy limit.</li>
 <li>Moved to sturdier FR-PC holders with a handle that slots in, so segments come out easily.</li>
 <li>Used 3 fans for 3 segments each, plus short covered HV links and busbars to cut path resistance and simplify assembly.</li>
 </ul>
 <h4>Result</h4>
-<p>Measured mass fell from about 69–70 kg to 60–61 kg (about <b>13%</b>), and energy density rose from about 119 to <b>135 Wh/kg</b>. Design judges, technical inspectors and other teams praised the pack at Formula Bharat 2025.</p>
+<p>Measured mass fell from about 69–70 kg to 60–61 kg (about <b>13%</b>), and energy density rose from about 119 to <b>135 Wh/kg</b>. Design judges, technical inspectors and other teams praised the pack at Formula Bharat 2025. The pack was so compact and so close to the rule limits that the inspectors told us before the checks that it would fail. It passed every check.</p>
 </div>
 <div class="plates">
 <figure class="pair"><div class="pr"><img src="img/seg23-pair.jpg" width="675" height="900" loading="lazy" alt="Render of the previous RMSE23 battery segment: cell modules in the FR-ABS holder, with the electronics board on top"><img src="img/seg24-pair.jpg" width="675" height="900" loading="lazy" alt="Render of my RMSE24 battery segment at the same scale: cell modules in the FR-PC holder, with the BMS board and its cover on top"></div><figcaption><span>Before: RMSE23 segment</span><span>After: my RMSE24 segment</span></figcaption></figure>
 <figure><img src="img/pack-photo.jpg" width="600" height="800" loading="lazy" alt="Assembled RMSE24 accumulator, photo"></figure>
 <figure><img src="img/seg-built.jpg" width="800" height="450" loading="lazy" alt="Manufactured RMSE24 battery segment, photo"></figure>
+<figure><img src="img/lv-render.jpg" width="1200" height="900" loading="lazy" alt="Render of the LV battery with the case lid hidden: 28 18650 cells in printed holders, the BMS board on top, a Littelfuse relay and a cable gland in the case wall"><figcaption>LV battery: 28 18650 cells, BMS and relay (lid hidden)</figcaption></figure>
 </div>
 </div>
 </article>
