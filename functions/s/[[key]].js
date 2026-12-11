@@ -51,7 +51,8 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--t);font:18px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:calc(28px + env(safe-area-inset-top)) 22px calc(36px + env(safe-area-inset-bottom));max-width:640px;margin-inline:auto}
 #head{font-size:28px;line-height:1.3;font-weight:600;margin:0;min-height:2.6em}
 #week{margin:14px 0 0;min-height:3.2em;color:var(--t)}
-#week span{display:inline-block;white-space:nowrap}
+#week span{display:block;white-space:nowrap}
+#vis{margin:8px 0 0;color:var(--m);font-size:16px;min-height:1.6em}
 #upd{margin:10px 0 0;color:var(--m);font-size:15px;min-height:1.6em}
 details{margin:34px 0 0;border-top:1px solid var(--line)}
 summary{list-style:none;cursor:pointer;padding:18px 0;font-weight:600;display:flex;align-items:center;gap:12px}
@@ -74,6 +75,7 @@ h2{font-size:16px;font-weight:600;color:var(--m);margin:0 0 14px}
 </style></head><body>
 <h1 id="head">Loading today's count.</h1>
 <p id="week">&nbsp;</p>
+<p id="vis">&nbsp;</p>
 <p id="upd">&nbsp;</p>
 <details id="det"><summary>Details</summary>
 <section><h2>Visits per day, last 30 days</h2><div class="bars" id="bars"></div><div class="axis"><span>30 days ago</span><span>Today</span></div></section>
@@ -89,7 +91,7 @@ try{if(localStorage.getItem('statsDetails')==='1')det.open=true}catch(e){}
 det.addEventListener('toggle',()=>{try{localStorage.setItem('statsDetails',det.open?'1':'0')}catch(e){}});
 const rn=(()=>{try{return new Intl.DisplayNames(['en'],{type:'region'})}catch(e){return null}})();
 const esc=s=>String(s).replace(/[<>&"]/g,'');
-const ppl=n=>n===1?'1 person':n+' people';
+const ppl=n=>n===1?'1 unique user':n+' unique users';
 function list(el,rows,f){rows=(rows||[]).slice(0,5);el.innerHTML=rows.length?rows.map(r=>'<div class="row"><span>'+esc(f?f(r.k):r.k)+'</span><span>'+r.v+'</span></div>').join(''):'<div class="row none"><span>None yet</span></div>'}
 let busy=false;
 async function load(){
@@ -104,7 +106,8 @@ async function load(){
  const sum=n=>days.slice(30-n).reduce((a,x)=>a+people(x),0);
  const t=people(days[29]);
  $('head').textContent=t?'Today: '+ppl(t)+' visited your site.':'No visitors yet today.';
- $('week').innerHTML='<span>This week: '+ppl(sum(7))+' ·&nbsp;</span><span>Last 30 days: '+ppl(sum(30))+'.</span>';
+ $('week').innerHTML='<span>This week: '+ppl(sum(7))+'</span><span>Last 30 days: '+ppl(sum(30))+'</span>';
+ $('vis').textContent='Total visits today: '+(vis[days[29]]||0);
  const mx=Math.max(1,...days.map(x=>vis[x]||0));
  $('bars').innerHTML=days.map(x=>'<div title="'+x+': '+(vis[x]||0)+'" style="height:'+((vis[x]||0)/mx*100)+'%"></div>').join('');
  list($('refs'),d.refs,k=>k==='(direct)'?'Direct or app link':k);
