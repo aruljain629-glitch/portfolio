@@ -72,6 +72,8 @@ nav a.navcv{border:1.5px solid var(--acc);border-radius:999px;padding:4px 14px;f
 .alt{background:var(--bg2);border-block:1px solid var(--line)}
 .shead{margin-bottom:clamp(22px,3vw,36px)}
 .shead p{color:var(--soft);margin-top:10px}
+.shead.fsplit{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,3.5vw,48px);align-items:center}.fsplit .fside{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000}.fsplit .fside img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+@media(max-width:900px){.shead.fsplit{grid-template-columns:minmax(0,1fr)}}
 .proj{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,32px);margin-top:20px}
 .alt .proj{background:var(--bg)}
 .phead{margin-bottom:18px}
@@ -261,8 +263,8 @@ footer h2 span{color:var(--acct)}
 </div></section>
 
 <section id="fsae" class="band"><div class="wrap">
-<div class="shead"><span class="eyebrow">Formula Student · IIT Roorkee Motorsports</span><h2>Building electric race cars</h2><p>On the team from 2022 to 2025, first as powertrain and braking engineer, then as Mechanical Head of the RMSE24 car. As Mechanical Head, I led mechanical design that cut the car's mass by ~25 kg, the largest share from the battery pack and the rest from bodywork and aero parts. I also pushed the team to change more than the battery pack. That year we built our first decoupled front suspension, a diffuser and side skirts. I also pushed for 10-inch wheels instead of 13-inch and for two motors. The budget did not allow them then, but RMSE25 moved to 10-inch wheels, and the dual-motor work is still in progress.</p></div>
-<div class="carhero"><div class="plates herodeck"><figure><img src="img/car-e18-night-rear.jpg" width="1400" height="1050" loading="lazy" alt="Rear view of the black electric race car RMSE24 at night, tail light on, under street lights and string lights"></figure><figure class="cw"><img src="img/car-e18-crosswalk.jpg" width="1448" height="724" loading="lazy" alt="The black electric race car RMSE24, number E18, parked on a crosswalk, with its front wing and yellow-rim wheels"></figure></div></div>
+<div class="shead fsplit"><div><span class="eyebrow">Formula Student · IIT Roorkee Motorsports</span><h2>Building electric race cars</h2><p>On the team from 2022 to 2025, first as powertrain and braking engineer, then as Mechanical Head of the RMSE24 car. As Mechanical Head, I led mechanical design that cut the car's mass by ~25 kg, the largest share from the battery pack and the rest from bodywork and aero parts. I also pushed the team to change more than the battery pack. That year we built our first decoupled front suspension, a diffuser and side skirts. I also pushed for 10-inch wheels instead of 13-inch and for two motors. The budget did not allow them then, but RMSE25 moved to 10-inch wheels, and the dual-motor work is still in progress.</p></div><figure class="fside"><img src="img/car-e18-crosswalk.jpg" width="1448" height="724" alt="The black electric race car RMSE24, number E18, parked on a crosswalk, with its front wing and yellow-rim wheels"></figure></div>
+<div class="carhero"><div class="plates herodeck"><figure><img src="img/car-e18-night-rear.jpg" width="1400" height="1050" loading="lazy" alt="Rear view of the black electric race car RMSE24 at night, tail light on, under street lights and string lights"></figure></div></div>
 
 <article class="proj" id="pack">
 <div class="phead"><span class="tag">Battery systems · Design · FEA</span><h3>529 V accumulator redesign</h3><p>RMSE24 · Formula Bharat 2025</p></div>
