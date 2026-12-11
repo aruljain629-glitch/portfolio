@@ -515,6 +515,6 @@ document.querySelectorAll('.plates').forEach(function(t){
  t.addEventListener('scroll',function(){requestAnimationFrame(upd)},{passive:true}); window.addEventListener('resize',upd); upd();
 });
 </script>
-<script>try{if(navigator.sendBeacon&&!/[?&]nostat/.test(location.search))navigator.sendBeacon('/api/hit',new Blob([JSON.stringify({p:location.pathname,r:document.referrer})],{type:'application/json'}))}catch(e){}</script>
+<script>try{if(navigator.sendBeacon&&!/[?&]nostat/.test(location.search)&&localStorage.getItem('nostat')!=='1')navigator.sendBeacon('/api/hit',new Blob([JSON.stringify({p:location.pathname,r:document.referrer})],{type:'application/json'}))}catch(e){}</script>
 </body>
 </html>
