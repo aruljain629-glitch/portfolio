@@ -114,7 +114,7 @@ $('det').addEventListener('toggle',()=>store('statsDetails',$('det').open?'1':'0
 store('nostat','1');
 const rn=(()=>{try{return new Intl.DisplayNames(['en'],{type:'region'})}catch(e){return null}})();
 const country=k=>{try{return rn&&/^[A-Z]{2}$/.test(k)&&k!=='XX'?rn.of(k):k==='T1'?'Tor network':'Unknown country'}catch(e){return 'Unknown country'}};
-const SRC={'link:application':'Your application resume','link:linkedin':'Your LinkedIn resume','link:resume':'Your printed resume','(direct)':'Direct link','linkedin.com':'LinkedIn','com.linkedin.android':'LinkedIn app','com.google.android.gm':'Gmail app','mail.google.com':'Gmail','github.com':'GitHub','google.com':'Google search','bing.com':'Bing search','search.brave.com':'Brave search','duckduckgo.com':'DuckDuckGo'};
+const SRC={'?':'Link not known','link:application':'Your application resume','link:linkedin':'Your LinkedIn resume','link:resume':'Your printed resume','(direct)':'Direct link','linkedin.com':'LinkedIn','com.linkedin.android':'LinkedIn app','com.google.android.gm':'Gmail app','mail.google.com':'Gmail','github.com':'GitHub','google.com':'Google search','bing.com':'Bing search','search.brave.com':'Brave search','duckduckgo.com':'DuckDuckGo'};
 const source=k=>SRC[k]||(k.indexOf('link:')===0?'Link: '+k.slice(5):k);
 const PROJ={tesla:'Tesla internship',pack:'Battery pack',vehicle:'Brakes and drive train',team:'Sponsors and team',knee:'Prosthetic knee',crash:'Driver restraint crash study',chip:'Chip cooling',sei:'Relay charging',soh:'Battery health',jacket:'Cooling jacket',startergen:'Starter-generator cooling',diw:'Battery electrode printing',hydrogen:'Hydrogen tank'};
 const net=n=>/^space exploration tech/i.test(n)?'SpaceX':n.replace(/[ ,]+(corporation|corp|limited|ltd|inc|llc|gmbh)[.]?$/i,'');
@@ -144,9 +144,10 @@ function drawDots(){
  $('a0').textContent=nice(S.days[0],{month:'short',day:'numeric'});
  $('akey').textContent=per===1?'1 dot is 1 person':'1 dot is '+per+' people'}
 function line(v){
- const li=el('li',undefined,v.auto?'auto':''),t=el('time',new Date(v.ts).toLocaleTimeString('en-US',{timeZone:TZ,hour:'numeric',minute:'2-digit'})),box=el('div');
+ const li=el('li',undefined,v.auto?'auto':''),t=el('time',new Date(v.ts).toLocaleTimeString('en-US',{timeZone:TZ,hour:'numeric',minute:'2-digit'})),dd=new Date(v.ts).toLocaleDateString('en-CA',{timeZone:TZ}),box=el('div');
  box.append(el('b',v.auto?'Probably automatic, not counted':source(v.r)));
- box.append(el('p',place(v)));box.append(el('p',[net(v.net),v.auto?'':v.dev].filter(Boolean).join(', ')));
+ if(dd!==v.d){t.append(document.createElement('br'),nice(dd,{weekday:'short',month:'short',day:'numeric'}).replace(/^[^ ]+ /,''))}
+ [v.c||v.city?place(v):'',[net(v.net),v.auto?'':v.dev].filter(Boolean).join(', ')].forEach(x=>x&&box.append(el('p',x)));
  if(!v.auto){const seen=v.seen.split(',').map(k=>PROJ[k]).filter(Boolean),did=[stay(v.secs),seen.length?'Looked at: '+seen.join(', '):'',v.resume?'Opened your resume':''].filter(Boolean);if(did.length)box.append(el('p',did.join('. ')+'.','did'))}
  li.append(t,box);return li}
 function showDay(){
@@ -159,8 +160,8 @@ function showDay(){
  const r=dayRows(sel);
  rows('dr',tally(r,x=>source(x.r),'s'));rows('dc',tally(r,x=>country(x.c),'s'));
  const vs=S.visits.filter(x=>x.d===sel),ty=typical(vs.filter(x=>!x.auto));
- $('dt').textContent=ty?'Typical time spent: '+long(ty):'';
- $('dv').replaceChildren(...(vs.length?vs.map(line):[el('p',sel<S.vfrom?'The visit list starts on '+nice(S.vfrom,{month:'long',day:'numeric'})+'.':i===29?'No visits yet. Each new visit will show its city, device and time spent here.':'None','none')]))}
+ $('dt').textContent=ty?'Typical time spent: '+long(ty):sel<S.vfrom&&vs.length?'City, device and time spent were not saved before '+nice(S.vfrom,{month:'long',day:'numeric'})+'.':'';
+ $('dv').replaceChildren(...(vs.length?vs.map(line):[el('p',sel<S.vstart&&S.vis[sel]?'The times of these visits were not saved.':i===29?'No visits yet. Each new visit will show its city, device and time spent here.':'None','none')]))}
 function showMonth(){
  const real=S.visits.filter(x=>!x.auto),a=S.visits.length-real.length;
  rows('mr',tally(S.rows,x=>source(x.r),'s'));rows('mc',tally(S.rows,x=>country(x.c),'s'));
