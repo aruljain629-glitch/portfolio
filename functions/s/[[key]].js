@@ -160,7 +160,7 @@ function showDay(){
  rows('dr',tally(r,x=>source(x.r),'s'));rows('dc',tally(r,x=>country(x.c),'s'));
  const vs=S.visits.filter(x=>x.d===sel),ty=typical(vs.filter(x=>!x.auto));
  $('dt').textContent=ty?'Typical time spent: '+long(ty):'';
- $('dv').replaceChildren(...(vs.length?vs.map(line):[el('p',sel<S.vfrom?'The visit list starts on '+nice(S.vfrom,{month:'long',day:'numeric'})+'.':'None yet','none')]))}
+ $('dv').replaceChildren(...(vs.length?vs.map(line):[el('p',sel<S.vfrom?'The visit list starts on '+nice(S.vfrom,{month:'long',day:'numeric'})+'.':i===29?'No visits yet. Each new visit will show its city, device and time spent here.':'None','none')]))}
 function showMonth(){
  const real=S.visits.filter(x=>!x.auto),a=S.visits.length-real.length;
  rows('mr',tally(S.rows,x=>source(x.r),'s'));rows('mc',tally(S.rows,x=>country(x.c),'s'));
