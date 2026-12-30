@@ -34,5 +34,19 @@ main img{display:block;width:100%;height:auto;background:#fff;border-radius:6px;
 <main>
 <a href="/Arul_Jain_Resume.pdf" aria-label="Open the resume PDF"><img src="img/resume-page.png" width="1785" height="2310" alt="Resume of Arul Amit Jain: education at the University of Michigan and IIT Roorkee, CAE internship at Tesla, research at the University of Michigan and McGill, Formula Student leadership, projects and skills"></a>
 </main>
+<script>(function(){try{
+if(!navigator.sendBeacon||/[?&]nostat/.test(location.search)||localStorage.getItem('nostat')==='1')return;
+var id=[].map.call(crypto.getRandomValues(new Uint8Array(12)),function(x){return('0'+x.toString(16)).slice(-2)}).join('');
+var send=function(o){o.i=id;navigator.sendBeacon('/api/hit',new Blob([JSON.stringify(o)],{type:'application/json'}))};
+send({p:location.pathname,r:document.referrer,s:new URLSearchParams(location.search).get('utm_source')||''});
+var on=function(){return document.visibilityState==='visible'},t0=on()?Date.now():0,total=0,seen={},at={},cv=0;
+var bank=function(k){if(at[k]){seen[k]=(seen[k]||0)+Date.now()-at[k];at[k]=0}},mid={};
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){var k=e.target.getAttribute('data-t');mid[k]=e.isIntersecting;if(e.isIntersecting&&on()){at[k]=at[k]||Date.now()}else bank(k)})},{rootMargin:'-35% 0px -35% 0px'});
+document.querySelectorAll('[data-t]').forEach(function(x){io.observe(x)})}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="esume"]');if(a)cv=1});
+var out=function(){if(t0){total+=Date.now()-t0;t0=0}Object.keys(at).forEach(bank);send({e:1,t:total/1000,k:Object.keys(seen).filter(function(k){return seen[k]>=3000}),c:cv})};
+document.addEventListener('visibilitychange',function(){if(on()){t0=t0||Date.now();Object.keys(mid).forEach(function(k){if(mid[k])at[k]=Date.now()})}else out()});
+window.addEventListener('pagehide',function(){if(t0)out()});
+}catch(e){}})()</script>
 </body>
 </html>
