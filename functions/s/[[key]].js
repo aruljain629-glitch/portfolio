@@ -3,7 +3,7 @@ const SETUP = ["CREATE TABLE IF NOT EXISTS hits (day TEXT NOT NULL, path TEXT NO
   "CREATE TABLE IF NOT EXISTS uniq (day TEXT PRIMARY KEY, n INTEGER NOT NULL DEFAULT 0)",
   "CREATE TABLE IF NOT EXISTS seen (day TEXT NOT NULL, h TEXT NOT NULL, PRIMARY KEY (day, h))",
   "CREATE TABLE IF NOT EXISTS salt (day TEXT PRIMARY KEY, s TEXT NOT NULL)",
-  "CREATE TABLE IF NOT EXISTS visits (id TEXT PRIMARY KEY, ts INTEGER NOT NULL, day TEXT NOT NULL, src TEXT NOT NULL, country TEXT NOT NULL, net TEXT NOT NULL DEFAULT '', auto INTEGER NOT NULL DEFAULT 0, dev TEXT NOT NULL DEFAULT '', secs INTEGER NOT NULL DEFAULT 0, seen TEXT NOT NULL DEFAULT '', resume INTEGER NOT NULL DEFAULT 0)",
+  "CREATE TABLE IF NOT EXISTS visits (id TEXT PRIMARY KEY, ts INTEGER NOT NULL, day TEXT NOT NULL, src TEXT NOT NULL, country TEXT NOT NULL, net TEXT NOT NULL DEFAULT '', auto INTEGER NOT NULL DEFAULT 0, dev TEXT NOT NULL DEFAULT '', secs INTEGER NOT NULL DEFAULT 0, seen TEXT NOT NULL DEFAULT '', resume INTEGER NOT NULL DEFAULT 0, city TEXT NOT NULL DEFAULT '', region TEXT NOT NULL DEFAULT '')",
   "CREATE INDEX IF NOT EXISTS visits_day ON visits (day)"];
 const TODAY = () => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Detroit", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
 function nf() { return new Response("Not found", { status: 404, headers: { "content-type": "text/plain" } }); }
@@ -31,7 +31,7 @@ export async function onRequestGet({ params, env }) {
       uniq: await q("SELECT day d, n FROM uniq WHERE day >= ?1", d(29)),
       ustart: (await q("SELECT MIN(day) m FROM uniq"))[0].m,
       rows: await q("SELECT day d, ref r, country c, SUM(visits) s FROM hits WHERE day >= ?1 GROUP BY day, ref, country HAVING s > 0", d(29)),
-      visits: await q("SELECT ts, day d, src r, country c, net, auto, dev, secs, seen, resume FROM visits WHERE day >= ?1 ORDER BY ts DESC LIMIT 2000", d(29)),
+      visits: await q("SELECT ts, day d, src r, country c, net, auto, dev, secs, seen, resume, city, region FROM visits WHERE day >= ?1 ORDER BY ts DESC LIMIT 2000", d(29)),
       vstart: (await q("SELECT MIN(day) m FROM visits"))[0].m,
     };
     return Response.json(out, { headers: nostore });
@@ -92,6 +92,7 @@ li b{display:block;font-weight:600}
 li p{margin:2px 0 0;color:var(--m);font-size:16px;overflow-wrap:anywhere}
 li p.did{color:var(--t)}
 li.auto b{font-weight:400;color:var(--m)}
+.note.time{margin:0;min-height:0}.note.time:empty{display:none}
 .note{color:var(--m);font-size:16px;margin:18px 0 0;min-height:1.5em}
 </style></head><body>
 <div class="top"><span id="upd">Loading</span><button id="rf" type="button">Refresh</button></div>
@@ -102,8 +103,8 @@ li.auto b{font-weight:400;color:var(--m)}
 <div class="pick"><button type="button" id="dp" aria-label="Day before"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><p aria-live="polite"><b id="dday">&nbsp;</b><span id="dn">&nbsp;</span></p><button type="button" id="dx" aria-label="Day after"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
 <details id="det"><summary>Details</summary>
 <div class="tabs" role="tablist"><button type="button" role="tab" id="t1" aria-controls="v1" aria-selected="true">This day</button><button type="button" role="tab" id="t2" aria-controls="v2" aria-selected="false">Last 30 days</button></div>
-<div id="v1" role="tabpanel" aria-labelledby="t1"><h2>Where they came from</h2><div id="dr"></div><h2>Countries</h2><div id="dc"></div><h2>Each visit</h2><ol id="dv"></ol></div>
-<div id="v2" role="tabpanel" aria-labelledby="t2" hidden><h2>Where they came from</h2><div id="mr"></div><h2>Projects they looked at</h2><div id="mp"></div><h2>Networks</h2><div id="mn"></div><h2>Countries</h2><div id="mc"></div><p class="note" id="mauto"></p></div>
+<div id="v1" role="tabpanel" aria-labelledby="t1"><h2>Where they came from</h2><div id="dr"></div><h2>Countries</h2><div id="dc"></div><h2>Each visit</h2><p class="note time" id="dt"></p><ol id="dv"></ol></div>
+<div id="v2" role="tabpanel" aria-labelledby="t2" hidden><h2>Where they came from</h2><div id="mr"></div><h2>Time spent</h2><div id="mt"></div><h2>Projects they looked at</h2><div id="mp"></div><h2>Cities</h2><div id="ml"></div><h2>Networks</h2><div id="mn"></div><h2>Devices</h2><div id="mv"></div><h2>Countries</h2><div id="mc"></div><p class="note" id="mauto"></p></div>
 </details>
 <script>
 const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg',TZ='America/Detroit';
@@ -129,7 +130,11 @@ function rows(id,list,empty){
 let S=null,sel=null;
 const people=d=>S.ustart&&d>=S.ustart?(S.un[d]||0):(S.vis[d]||0);
 const dayRows=d=>S.rows.filter(x=>x.d===d);
-const stay=s=>s<1?'':s<60?'Stayed '+s+' seconds':s>=3600?'Stayed over an hour':'Stayed '+Math.round(s/60)+(Math.round(s/60)===1?' minute':' minutes');
+const long=s=>s<60?s+(s===1?' second':' seconds'):s>=3600?'over an hour':Math.floor(s/60)+' min'+(s<600&&s%60?' '+s%60+' s':'');
+const stay=s=>s<1?'':'Stayed '+long(s);
+const place=v=>v.city?v.city+', '+(v.region||country(v.c)):country(v.c);
+const typical=l=>{const a=l.map(x=>x.secs).filter(x=>x>0).sort((x,y)=>x-y);return a.length?a[Math.floor((a.length-1)/2)]:0};
+const BINS=[['Under 10 seconds',1,10],['10 to 60 seconds',10,60],['1 to 3 minutes',60,180],['Over 3 minutes',180,1e9]];
 function drawDots(){
  const top=Math.max(1,...S.days.map(people)),per=Math.ceil(top/14),svg=$('dots');
  svg.replaceChildren(...S.days.map((d,i)=>{const g=document.createElementNS(NS,'g');g.dataset.d=d;const n=Math.ceil(people(d)/per);
@@ -141,7 +146,7 @@ function drawDots(){
 function line(v){
  const li=el('li',undefined,v.auto?'auto':''),t=el('time',new Date(v.ts).toLocaleTimeString('en-US',{timeZone:TZ,hour:'numeric',minute:'2-digit'})),box=el('div');
  box.append(el('b',v.auto?'Probably automatic, not counted':source(v.r)));
- box.append(el('p',[country(v.c),net(v.net),v.auto?'':v.dev].filter(Boolean).join(', ')));
+ box.append(el('p',place(v)));box.append(el('p',[net(v.net),v.auto?'':v.dev].filter(Boolean).join(', ')));
  if(!v.auto){const seen=v.seen.split(',').map(k=>PROJ[k]).filter(Boolean),did=[stay(v.secs),seen.length?'Looked at: '+seen.join(', '):'',v.resume?'Opened your resume':''].filter(Boolean);if(did.length)box.append(el('p',did.join('. ')+'.','did'))}
  li.append(t,box);return li}
 function showDay(){
@@ -153,13 +158,16 @@ function showDay(){
  [].forEach.call($('dots').children,g=>g.classList.toggle('on',g.dataset.d===sel));
  const r=dayRows(sel);
  rows('dr',tally(r,x=>source(x.r),'s'));rows('dc',tally(r,x=>country(x.c),'s'));
- const vs=S.visits.filter(x=>x.d===sel);
+ const vs=S.visits.filter(x=>x.d===sel),ty=typical(vs.filter(x=>!x.auto));
+ $('dt').textContent=ty?'Typical time spent: '+long(ty):'';
  $('dv').replaceChildren(...(vs.length?vs.map(line):[el('p',sel<S.vfrom?'The visit list starts on '+nice(S.vfrom,{month:'long',day:'numeric'})+'.':'None yet','none')]))}
 function showMonth(){
  const real=S.visits.filter(x=>!x.auto),a=S.visits.length-real.length;
  rows('mr',tally(S.rows,x=>source(x.r),'s'));rows('mc',tally(S.rows,x=>country(x.c),'s'));
  const seen=[];real.forEach(x=>x.seen.split(',').forEach(k=>PROJ[k]&&seen.push({k:PROJ[k]})));
  rows('mp',tally(seen,x=>x.k),'None yet');rows('mn',tally(real,x=>net(x.net)),'None yet');
+ rows('ml',tally(real,x=>x.city?place(x):''),'None yet');rows('mv',tally(real,x=>x.dev),'None yet');
+ const timed=real.filter(x=>x.secs>0);rows('mt',timed.length?BINS.map(b=>({k:b[0],v:timed.filter(x=>x.secs>=b[1]&&x.secs<b[2]).length})):[],'None yet');
  $('mauto').textContent='Automatic visits, not counted: '+a}
 const step=n=>{if(!S)return;const i=S.days.indexOf(sel)+n;if(i>=0&&i<30){sel=S.days[i];showDay()}};
 $('dp').addEventListener('click',()=>step(-1));$('dx').addEventListener('click',()=>step(1));

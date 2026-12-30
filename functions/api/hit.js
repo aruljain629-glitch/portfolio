@@ -1,7 +1,7 @@
 // Counts visits without cookies, IP addresses or names.
 // - hits / uniq: daily totals. A unique visitor is a hash of (daily random salt + IP + browser), deleted when the day ends,
 //   so a visitor cannot be followed from one day to the next.
-// - visits: one anonymous line per visit (time, country, network name, device type, link used, time on page, projects seen).
+// - visits: one anonymous line per visit (time, city, country, network name, device type, link used, time on page, projects seen).
 //   Lines are deleted after 90 days.
 // Days start at midnight in Detroit.
 const SITE = "aruljain.pages.dev";
@@ -55,12 +55,15 @@ export async function onRequestPost({ request, env }) {
     const country = (cf.country || "??").slice(0, 2);
     const net = String(cf.asOrganization || "").slice(0, 60);
     const auto = CLOUD.test(net) ? 1 : 0;
-    const dev = /ipad|tablet/i.test(ua) || (/android/i.test(ua) && !/mobile/i.test(ua)) ? "tablet" : /mobi|iphone|android/i.test(ua) ? "phone" : "computer";
+    const dev = /iphone/i.test(ua) ? "iPhone" : /ipad/i.test(ua) ? "iPad" : /android/i.test(ua) ? (/mobile/i.test(ua) ? "Android phone" : "Android tablet")
+      : /windows/i.test(ua) ? "Windows computer" : /cros/i.test(ua) ? "Chromebook" : /macintosh/i.test(ua) ? "Mac" : /linux/i.test(ua) ? "Linux computer" : "Other device";
+    const city = String(cf.city || "").slice(0, 60);
+    const region = country === "US" || country === "CA" ? String(cf.regionCode || "").slice(0, 3) : "";
     const now = Date.now(), day = dayIn(now);
     if (visit && id) {
       try {
-        await db.prepare("INSERT OR IGNORE INTO visits (id, ts, day, src, country, net, auto, dev, resume) SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9 WHERE (SELECT COUNT(*) FROM visits WHERE day = ?3) < 1000")
-          .bind(id, now, day, src, country, net, auto, dev, /resume/i.test(path) ? 1 : 0).run();
+        await db.prepare("INSERT OR IGNORE INTO visits (id, ts, day, src, country, net, auto, dev, resume, city, region) SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11 WHERE (SELECT COUNT(*) FROM visits WHERE day = ?3) < 1000")
+          .bind(id, now, day, src, country, net, auto, dev, /resume/i.test(path) ? 1 : 0, city, region).run();
       } catch (e) {}
     }
     if (auto) return done(); // listed, but not counted as a person
